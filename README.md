@@ -1,9 +1,8 @@
-# Krillion party bot
-test
+# Krillion party bots
 
 
 # COMMAND 
-test
+
 cd "/Users/calvinbaker/Krillion Bot/Krillion-Bot"
 .venv/bin/python krillion_bot.py --assist --auto-question
 
