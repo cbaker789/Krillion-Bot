@@ -5,7 +5,7 @@ import threading
 import unittest
 from unittest.mock import patch
 import krillion_bot
-
+asdf
 from playwright.sync_api import sync_playwright
 
 from krillion_bot import Bot, Room, clean_answers, generate, load_bank
