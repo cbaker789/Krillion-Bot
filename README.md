@@ -38,7 +38,7 @@ ollama run qwen3:8b "Return only a JSON array containing three uncommon building
 ## Play in your usual browser
 
 Assist mode opens a floating feed over the game and mirrors it in Terminal. It shows the complete detected question and up to 30 numbered answers, starting with those Ollama estimates other players are least likely to use. Saved suggestions appear first. Each new batch appends in estimated rarity order without moving existing answers. Scroll up for earlier questions. The feed aims for at least 25 distinct answers. It requests up to four batches and stops after two consecutive batches add nothing. Fixed lists and dictionary matches can be shorter. Some categories have fewer valid options. Krillion decides the actual scores.
-
+test
 Scroll for more answers or resize the window. Add `--terminal-only` to hide the floating feed. With `--bank-only`, the feed uses the saved ordering.
 
 If verification blocks the automated window, run this from the project folder.
