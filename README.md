@@ -1,5 +1,12 @@
 # Krillion party bot
 
+
+
+# COMMAND 
+
+cd "/Users/calvinbaker/Krillion Bot/Krillion-Bot"
+.venv/bin/python krillion_bot.py --assist --auto-question
+
 A Python browser bot for [Krillion Puffer Party](https://krillion.io/party). It prepares uncommon answers, waits for your puffer, types through the normal answer field, and submits automatically. Rejected and repeated answers are skipped on the next attempt. It never submits the same candidate twice during a category.
 
 Krillion decides validity and rarity on its server. **This bot aims for rare answers; it cannot guarantee maximum points or extra hearts.** AI candidates and the sample answer bank are not a verified answer key. An answer another player used may be tried once before the server rejects it.
