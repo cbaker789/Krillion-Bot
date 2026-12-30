@@ -207,3 +207,31 @@ class FeedTests(unittest.TestCase):
             result = ranked_answers("Name a fruit", ["Pear"], SimpleNamespace(model="", ollama_url=""))
         self.assertEqual(result, ["Pear"])
         self.assertEqual(model.call_count, 2)
+
+    def test_local_and_letter_answers(self):
+        from krillion_bot import LiveSuggestions, ROOT, load_bank, saved_suggestions
+        bank = load_bank(ROOT / "answers.json")
+        self.assertEqual(saved_suggestions(bank, "Name a fruit ending in O"), ["Pomelo", "Mango"])
+        # A full saved list need not invoke Ollama.
+        with patch("krillion_bot.show_feed") as show, patch("krillion_bot.generate") as ai:
+            live = LiveSuggestions(None, bank, SimpleNamespace(auto_question=False, bank_only=False))
+            live.start("Name a musical instrument")
+            self.assertEqual(len(show.call_args.args[2]), 25)
+            live.start("Name a country with the letter H in its name (ignore the word the*)")
+            names = show.call_args.args[2]
+            self.assertIn("Bhutan", names)
+            self.assertTrue(all("h" in name.lower().replace(" the ", " ") for name in names))
+            self.assertNotIn("Brazil", names)
+            ai.assert_not_called()
+
+    def test_stream_stops_at_target(self):
+        import krillion_bot as k
+        import json
+        def lines():
+            yield json.dumps({"response": json.dumps([str(n) for n in range(25)])})
+            self.fail("read past the target")
+        def stream(*args, **kwargs):
+            return k.stream_answers(lines(), kwargs["on_update"])
+        with patch("krillion_bot.generate", stream):
+            result = ranked_answers("Test", [], SimpleNamespace(model="", ollama_url=""))
+        self.assertEqual(len(result), 25)

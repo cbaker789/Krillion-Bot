@@ -38,7 +38,7 @@ ollama run qwen3:8b "Return only a JSON array containing three uncommon building
 
 Assist mode opens a floating feed over the game and mirrors it in Terminal. It shows the complete detected question and up to 30 numbered answers, starting with those Ollama estimates other players are least likely to use. Saved suggestions appear first. Each new batch appends in estimated rarity order without moving existing answers. Scroll up for earlier questions. The feed aims for at least 25 distinct answers. It requests up to four batches and stops after two consecutive batches add nothing. Fixed lists and dictionary matches can be shorter. Some categories have fewer valid options. Krillion decides the actual scores.
 
-Scroll for more answers or resize the window. Add `--terminal-only` to hide the floating feed. With `--bank-only`, the feed uses the saved ordering.
+Scroll for more answers or resize the window. Closing the floating feed stops automatic scanning. Country letter prompts use the bundled English names in `countries.txt`. Matching saved examples appear immediately for supported letter constraints. Add `--terminal-only` to hide the floating feed. With `--bank-only`, the feed uses the saved ordering.
 
 If verification blocks the automated window, run this from the project folder.
 
@@ -73,7 +73,7 @@ Complete any verification in the browser. Cloudflare may reject Playwright sessi
 
 Generation starts as soon as a category appears, including during other players' turns. A cold or slow model may miss a short turn. It generates up to 30 candidates per distinct question per run, ordered by estimated rarity. Prepared candidates are reused when that question returns.
 
-You can customize `answers.json`: map the exact question to an array of answers, best first. Matching ignores capitalization and repeated whitespace. Bank answers have priority over generated candidates. The included five categories are examples, not comprehensive coverage or guaranteed highest-tier answers.
+You can customize `answers.json`: map the exact question to an array of answers, best first. Matching ignores capitalization and repeated whitespace. Bank answers have priority over generated candidates. The included categories are examples, not comprehensive coverage or guaranteed highest-tier answers.
 
 To use only your bank, without Ollama:
 

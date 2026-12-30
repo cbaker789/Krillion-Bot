@@ -70,7 +70,7 @@ def main():
             if new_section or follow:
                 body.yview("current_question")
             body.configure(state="disabled")
-        root.after(100, refresh)
+        root.after(35, refresh)
 
     threading.Thread(target=receive, daemon=True).start()
     refresh()

@@ -164,7 +164,7 @@ def recognize(data, report=None):
         return question
 
 
-def scans(report=None):
+def scans(report=None, stopped=None):
     import Quartz
     if not Quartz.CGPreflightScreenCaptureAccess() and not Quartz.CGRequestScreenCaptureAccess():
         raise RuntimeError("Allow your terminal app (Terminal or VS Code) in System Settings > "
@@ -181,7 +181,7 @@ def scans(report=None):
 
     with TemporaryDirectory() as folder:
         path = Path(folder) / "question.png"
-        while True:
+        while not (stopped and stopped()):
             window = current_window()
             if (window or 0) != previous:
                 print("Watching Puffer Party for a category." if window else
@@ -213,7 +213,7 @@ def scans(report=None):
             if text:
                 last_status = None
             yield text
-            time.sleep(0.45)
+            time.sleep(0.10 if text else 0.25)
 
 
 def changes(readings):
@@ -227,5 +227,5 @@ def changes(readings):
         recent = [*recent[-1:], key]
 
 
-def questions(report=None):
-    yield from changes(scans(report))
+def questions(report=None, stopped=None):
+    yield from changes(scans(report, stopped))
